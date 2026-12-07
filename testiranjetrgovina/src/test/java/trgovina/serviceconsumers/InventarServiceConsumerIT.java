@@ -22,7 +22,6 @@ class InventarServiceConsumerIT {
 	@Test
 	void testVratiSveProizvode() {
 		List<ProizvodDTO> inventar = inventarServiceConsumer.vratiSveProizvode();
-		
 		assertEquals(4, inventar.size());
 	}
 	

@@ -1,39 +1,42 @@
 package trgovina.serviceconsumers;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpMethod;
+
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.web.util.UriComponentsBuilder;
+import org.springframework.web.client.RestClient;
+
 
 @RestController
 public class LojalnostServiceConsumer {
+
+	private final RestClient restClient;
+	private final String lojalnostServiceBaseUrl;
+	private final String LOJALNOST_URL_PATH = "/lojalnost";
 	
-	private RestTemplate restTemplate;	
-	private String lojalnostServiceBaseUrl;
-	
-	@Autowired
-	public LojalnostServiceConsumer(RestTemplate restTemplate, String lojalnostServiceBaseUrl) {		
-		this.restTemplate = restTemplate;
+
+	public LojalnostServiceConsumer(String lojalnostServiceBaseUrl) {
 		this.lojalnostServiceBaseUrl = lojalnostServiceBaseUrl;
+		this.restClient = RestClient.builder()
+				.baseUrl(this.lojalnostServiceBaseUrl+LOJALNOST_URL_PATH)
+				.build();
 	}
-	
-	private final String LOJALNOST_URL_PATH = "/lojalnost"; 
-	
-	
-	private String createURL(String pathEnd) {
-		return lojalnostServiceBaseUrl+LOJALNOST_URL_PATH+"/"+pathEnd;
-	}
+
 	
 	public int vratiPopustZaEmailKupca(String email) {
-		 UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(createURL("popust"));			
-			builder.queryParam("email", email);		
-			ResponseEntity<Integer> response = restTemplate.getForEntity(builder.toUriString(), Integer.class, HttpMethod.GET);
-		    if(response.getStatusCode()==HttpStatus.OK)
-		    	  return response.getBody();
-		    else return 0;  	    		  
+		ResponseEntity<Integer> response = restClient.get()
+				.uri(uriBuilder -> uriBuilder
+						.path("/popust")
+						.queryParam("email", email)
+						.build())
+				.retrieve()
+				.toEntity(Integer.class);
+
+		if (response.getStatusCode() == HttpStatus.OK && response.getBody() != null) {
+			return response.getBody();
+		}
+		return 0;
 	}
 
 }

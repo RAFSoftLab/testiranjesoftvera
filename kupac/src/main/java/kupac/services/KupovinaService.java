@@ -1,6 +1,7 @@
 package kupac.services;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class KupovinaService {
 	public List<KupovinaDTO> vratiKupovineZaIdKupca(Long kupacId){
 		List<Kupovina> kupovine = kupovinaRepo.vratiKupovineZaKupca(kupacId);
 		List<KupovinaDTO> retVal = kupovine.stream()
-				.map(k -> new KupovinaDTO(k.getDatum(), k.getRacunId(), k.isPlacen(), k.getUplacenIznos(), k.getKupac().getId(), k.getId())).toList();
+				.map(k -> new KupovinaDTO(k.getDatum(), k.getRacunId(), k.isPlacen(), k.getUplacenIznos(), k.getKupac().getId(), k.getId())).collect(Collectors.toList());
 		return retVal;
 	}
 	

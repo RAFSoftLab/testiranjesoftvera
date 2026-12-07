@@ -1,11 +1,8 @@
 package trgovina.main;
 
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -16,8 +13,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import trgovina.dtos.KupacDTO;
 import trgovina.izuzeci.RacunException;
-import trgovina.main.KupovinaService;
-import trgovina.main.Prodavnica;
 import trgovina.services.ProdavnicaKupacService;
 
 @ExtendWith(SpringExtension.class)

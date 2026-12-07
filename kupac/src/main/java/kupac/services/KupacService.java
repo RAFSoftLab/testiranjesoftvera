@@ -52,16 +52,16 @@ public class KupacService {
 	
 	public KupacDTO vratiZaId(Long id){
 		Optional<Kupac> kOpt =  kupacRepo.findById(id);
-		if(kOpt.isEmpty())
+		if(!kOpt.isPresent())
 			return null;
-		else
+        else
 			return kOpt.map(k -> new KupacDTO(k.getId(),k.getIme(),k.getPrezime(),k.getEmail(),k.getRezervisanaSredstva())).get();
 	}
 	
 	
 	public String vratiJedanBrojTekucegRacunaZaIdKupca(Long idKupca) {
 		Optional<Kupac> kOpt = kupacRepo.findById(idKupca);
-		if(kOpt.isEmpty()) return null;
+		if(!kOpt.isPresent()) return null;
 		Kupac k = kOpt.get();
 		if(k.getTekuciRacuni().isEmpty())
 			return null;
@@ -77,7 +77,7 @@ public class KupacService {
 	
 	public List<UplataDTO> vratiStrukturuUplate(Long idKupca, double iznosZaUplatu) {		
 		Optional<Kupac> kOpt = kupacRepo.findById(idKupca);
-		if(kOpt.isEmpty()) return null;
+		if(!kOpt.isPresent()) return null;
 		Kupac k = kOpt.get();		
 		if(k.getTekuciRacuni().isEmpty())
 			return null;
@@ -115,7 +115,7 @@ public class KupacService {
 	
 	public void dodajRezervisano(Long kupacId, double iznos) {
 		Optional<Kupac> kOpt = kupacRepo.findById(kupacId);
-		if(!kOpt.isEmpty()) {
+		if(kOpt.isPresent()) {
 			Kupac k = kOpt.get();
 			k.setRezervisanaSredstva(k.getRezervisanaSredstva()+iznos);
 			kupacRepo.save(k);
@@ -125,7 +125,7 @@ public class KupacService {
 	public void sacuvajKupovinu(KupovinaDTO k) {
 		Kupovina kupovina = new Kupovina();
 		Optional<Kupac> kOpt = kupacRepo.findById(k.getKupacId());
-		if(!kOpt.isEmpty()) {
+		if(kOpt.isPresent()) {
 			kupovina.setKupac(kOpt.get());
 		}
 		kupovina.setDatum(k.getDatum());
