@@ -1,63 +1,58 @@
-package trgovina.racun;
+package trgovina.main;
 
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import trgovina.model.Racun;
+import trgovina.services.PlacanjeService;
+import trgovina.services.ProdavnicaInventarService;
+import trgovina.services.ProdavnicaKupacService;
+import static org.mockito.Mockito.*;
 
-import trgovina.dtos.ProizvodDTO;
-import trgovina.dtos.RacunDTO;
-import trgovina.main.KupovinaService;
-import trgovina.main.Prodavnica;
-import trgovina.serviceconsumers.InventarServiceConsumer;
-import trgovina.serviceimpl.ProdavnicaInventarServiceImpl;
-import trgovina.services.EmailService;
+import java.time.LocalDate;
 
-
+@SpringBootTest
 class RacunTest {
+
+    @MockitoBean
+    private ProdavnicaInventarService inventarService;
+
+    @MockitoBean
+    private ProdavnicaKupacService kupacService;
+
+    @MockitoBean
+    private ProdavnicaKupacService lojalnostService;
+
+
+    @MockitoBean
+    private PlacanjeService placanjeService;
+
+    @Autowired
+    private Prodavnica prodavnica;
+
+
+    @Test
+    void testRacun_nijeZatvoren(){
+        Racun racun = new Racun("12345", LocalDate.of(2026,5,6));
+        racun.setKupacId(5); // nije zatvoren
+
+        assertNull(prodavnica.izdajRacun(racun));
+
+        verifyNoInteractions(inventarService, kupacService, lojalnostService);
+    }
+
+
+	
+
+	
+	
+
 	
 	/*
-	private Kupac kupac;
-	private KupovinaServiceImpl kupacService;
-	private Prodavnica prodavnica;
-	
-	private InventarServiceConsumer inventarServiceConsumer;
-	private ProdavnicaInventarServiceImpl prodavnicaInventarService;
-	
-	
-	@BeforeEach
-	public void pripremiZaRacun() {		
-		inventarServiceConsumer = mock(InventarServiceConsumer.class);
-		List<ProizvodDTO> proizvodi = new ArrayList<>();
-		proizvodi.add(new ProizvodDTO("sampon","kozmetika",100.0,90));
-		proizvodi.add(new ProizvodDTO("sapun","kozetika",50.0,50));
-		proizvodi.add(new ProizvodDTO("hleb","prehrambeni",40.0,80));
-		proizvodi.add(new ProizvodDTO("mleko","prehrambeni",30.0,100));
-		when(inventarServiceConsumer.vratiSveProizvode()).thenReturn(proizvodi);
-		prodavnicaInventarService = new ProdavnicaInventarServiceImpl(inventarServiceConsumer);
-		
-		
-		kupac = KupacObjectMother.createKupacBezTipa();
-		prodavnica.setInventarService(prodavnicaInventarService);
-		kupacService = new KupovinaServiceImpl(prodavnica);		
-		kupacService.kupi(kupac,"hleb", 3);
-		kupacService.kupi(kupac,"mleko", 2);
-		kupacService.kupi(kupac,"bombone", 10);	
-		
-	}
-	
-	
-	
 
 	@Test
 	void testRacunBezTipaKupca() {
